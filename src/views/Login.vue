@@ -191,10 +191,14 @@ const handleLogin = async () => {
 onMounted(() => {
   const savedUsername = localStorage.getItem('savedUsername')
   const savedPassword = localStorage.getItem('savedPassword')
+  const savedLoginType = localStorage.getItem('savedLoginType')
   if (savedUsername && savedPassword) {
     loginForm.username = savedUsername
     loginForm.password = savedPassword
     loginForm.rememberMe = true
+  }
+  if (savedLoginType) {
+    loginType.value = savedLoginType
   }
 })
 </script>
