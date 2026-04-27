@@ -198,14 +198,7 @@ import {
   Switch,
   Search,
   Plus,
-  Reading,
-  Laptop,
-  Goods,
-  Bowl,
-  House,
-  ChatDotRound,
-  Trophy,
-  More
+  House
 } from '@element-plus/icons-vue'
 
 const router = useRouter()
@@ -236,14 +229,14 @@ const carouselItems = [
 ]
 
 const categories = [
-  { id: 1, name: '数码家电', icon: h(Laptop) },
-  { id: 2, name: '服饰鞋包', icon: h(Goods) },
-  { id: 3, name: '食品生鲜', icon: h(Bowl) },
+  { id: 1, name: '数码家电', icon: h(ShoppingCart) },
+  { id: 2, name: '服饰鞋包', icon: h(ShoppingCart) },
+  { id: 3, name: '食品生鲜', icon: h(ShoppingCart) },
   { id: 4, name: '家居家装', icon: h(House) },
-  { id: 5, name: '美妆个护', icon: h(ChatDotRound) },
-  { id: 6, name: '运动户外', icon: h(Trophy) },
-  { id: 7, name: '图书文具', icon: h(Reading) },
-  { id: 8, name: '更多分类', icon: h(More) }
+  { id: 5, name: '美妆个护', icon: h(User) },
+  { id: 6, name: '运动户外', icon: h(ShoppingCart) },
+  { id: 7, name: '图书文具', icon: h(ShoppingCart) },
+  { id: 8, name: '更多分类', icon: h(ShoppingCart) }
 ]
 
 const products = ref([

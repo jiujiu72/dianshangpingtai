@@ -69,15 +69,15 @@
               <span>个人信息</span>
             </el-menu-item>
             <el-menu-item index="orders">
-              <el-icon><Goods /></el-icon>
+              <el-icon><ShoppingCart /></el-icon>
               <span>我的订单</span>
             </el-menu-item>
             <el-menu-item index="address">
-              <el-icon><Location /></el-icon>
+              <el-icon><House /></el-icon>
               <span>收货地址</span>
             </el-menu-item>
             <el-menu-item index="security">
-              <el-icon><Lock /></el-icon>
+              <el-icon><Switch /></el-icon>
               <span>安全设置</span>
             </el-menu-item>
           </el-menu>
@@ -157,7 +157,7 @@
             <div class="security-list">
               <div class="security-item">
                 <div class="security-info">
-                  <el-icon :size="24"><Lock /></el-icon>
+                  <el-icon :size="24"><Switch /></el-icon>
                   <div class="security-text">
                     <div class="security-title">修改密码</div>
                     <div class="security-desc">定期修改密码可以提高账户安全性</div>
@@ -167,7 +167,7 @@
               </div>
               <div class="security-item">
                 <div class="security-info">
-                  <el-icon :size="24"><Phone /></el-icon>
+                  <el-icon :size="24"><User /></el-icon>
                   <div class="security-text">
                     <div class="security-title">绑定手机</div>
                     <div class="security-desc">绑定手机后可用于找回密码</div>
@@ -177,7 +177,7 @@
               </div>
               <div class="security-item">
                 <div class="security-info">
-                  <el-icon :size="24"><Message /></el-icon>
+                  <el-icon :size="24"><User /></el-icon>
                   <div class="security-text">
                     <div class="security-title">绑定邮箱</div>
                     <div class="security-desc">绑定邮箱后可用于接收通知</div>
@@ -197,7 +197,7 @@
 import { ref, reactive, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { ShoppingCart, User, House, Switch, Goods, Location, Lock, Phone, Message } from '@element-plus/icons-vue'
+import { ShoppingCart, User, House, Switch } from '@element-plus/icons-vue'
 
 const router = useRouter()
 
