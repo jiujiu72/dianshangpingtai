@@ -93,7 +93,7 @@
           <div class="hot-search-section">
             <div class="section-header">
               <span class="section-title">
-                <el-icon><Fire /></el-icon>
+                <el-icon><Star /></el-icon>
                 热门搜索
               </span>
             </div>
@@ -284,7 +284,7 @@ import {
   Search,
   Plus,
   Delete,
-  Fire
+  Star
 } from '@element-plus/icons-vue'
 
 const router = useRouter()
