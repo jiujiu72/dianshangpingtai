@@ -221,102 +221,65 @@ import {
 
 const router = useRouter()
 
+const USER_COUPONS_KEY = 'dianshang_user_coupons'
+
 const userInfo = ref(null)
 const activeMenu = ref('coupons')
 const activeTab = ref('unused')
+const userCoupons = ref([])
 
-const mockCoupons = ref([
-  {
-    id: 1,
-    name: '新人专享优惠券',
-    type: 1,
-    discountAmount: 50,
-    minAmount: 200,
-    totalCount: 1000,
-    claimedCount: 856,
-    remainingCount: 144,
-    perUserLimit: 1,
-    startTime: '2024-01-01',
-    endTime: '2024-12-31',
-    useRules: '仅限新用户使用，不可与其他优惠叠加',
-    status: 'unused'
-  },
-  {
-    id: 2,
-    name: '618大促8.5折券',
-    type: 2,
-    discountAmount: 8.5,
-    minAmount: 0,
-    totalCount: 5000,
-    claimedCount: 4892,
-    remainingCount: 108,
-    perUserLimit: 2,
-    startTime: '2024-06-01',
-    endTime: '2024-06-20',
-    useRules: '全场通用，可与满减活动叠加',
-    status: 'unused'
-  },
-  {
-    id: 3,
-    name: '无门槛10元券',
-    type: 3,
-    discountAmount: 10,
-    minAmount: 0,
-    totalCount: 2000,
-    claimedCount: 5,
-    remainingCount: 1995,
-    perUserLimit: 1,
-    startTime: '2024-07-01',
-    endTime: '2024-07-31',
-    useRules: '无门槛使用，每人限领1张',
-    status: 'used',
-    useTime: '2024-07-15 14:30:25',
-    orderId: 'ORD202407150001'
-  },
-  {
-    id: 4,
-    name: '数码品类满减券',
-    type: 1,
-    discountAmount: 200,
-    minAmount: 1000,
-    totalCount: 500,
-    claimedCount: 500,
-    remainingCount: 0,
-    perUserLimit: 1,
-    startTime: '2024-05-01',
-    endTime: '2024-05-31',
-    useRules: '仅限数码家电品类使用',
-    status: 'expired'
-  },
-  {
-    id: 5,
-    name: '满100减20',
-    type: 1,
-    discountAmount: 20,
-    minAmount: 100,
-    totalCount: 5000,
-    claimedCount: 3256,
-    remainingCount: 1744,
-    perUserLimit: 3,
-    startTime: '2024-06-01',
-    endTime: '2024-06-30',
-    useRules: '全场通用，可叠加',
-    status: 'used',
-    useTime: '2024-06-18 10:15:30',
-    orderId: 'ORD202406180005'
+const getCurrentUserId = () => {
+  const savedUserInfo = localStorage.getItem('userInfo')
+  if (savedUserInfo) {
+    const user = JSON.parse(savedUserInfo)
+    return user.userId || user.id || 'default_user'
   }
-])
+  return 'default_user'
+}
+
+const loadUserCoupons = () => {
+  try {
+    const saved = localStorage.getItem(USER_COUPONS_KEY)
+    if (saved) {
+      const allUserCoupons = JSON.parse(saved)
+      const userId = getCurrentUserId()
+      return allUserCoupons[userId] || []
+    }
+  } catch (e) {
+    console.error('Failed to load user coupons:', e)
+  }
+  return []
+}
+
+const saveUserCoupons = (coupons) => {
+  try {
+    const userId = getCurrentUserId()
+    const saved = localStorage.getItem(USER_COUPONS_KEY)
+    let allUserCoupons = {}
+    if (saved) {
+      allUserCoupons = JSON.parse(saved)
+    }
+    allUserCoupons[userId] = coupons
+    localStorage.setItem(USER_COUPONS_KEY, JSON.stringify(allUserCoupons))
+  } catch (e) {
+    console.error('Failed to save user coupons:', e)
+  }
+}
+
+const refreshUserCoupons = () => {
+  userCoupons.value = loadUserCoupons()
+}
 
 const unusedCoupons = computed(() => {
-  return mockCoupons.value.filter(item => item.status === 'unused')
+  return userCoupons.value.filter(item => item.status === 'unused')
 })
 
 const usedCoupons = computed(() => {
-  return mockCoupons.value.filter(item => item.status === 'used')
+  return userCoupons.value.filter(item => item.status === 'used')
 })
 
 const expiredCoupons = computed(() => {
-  return mockCoupons.value.filter(item => item.status === 'expired')
+  return userCoupons.value.filter(item => item.status === 'expired')
 })
 
 const currentCoupons = computed(() => {
@@ -384,8 +347,28 @@ const handleMenuSelect = (index) => {
 }
 
 const handleUseCoupon = (coupon) => {
-  ElMessage.info(`即将使用优惠券：${coupon.name}`)
-  router.push('/')
+  ElMessageBox.confirm(
+    `确定要使用优惠券"${coupon.name}"吗？使用后将无法恢复。`,
+    '确认使用',
+    {
+      confirmButtonText: '确定使用',
+      cancelButtonText: '取消',
+      type: 'warning'
+    }
+  ).then(() => {
+    const coupons = loadUserCoupons()
+    const couponIndex = coupons.findIndex(c => c.id === coupon.id)
+    
+    if (couponIndex !== -1) {
+      coupons[couponIndex].status = 'used'
+      coupons[couponIndex].useTime = new Date().toLocaleString('zh-CN')
+      coupons[couponIndex].orderId = `ORD${Date.now()}`
+      saveUserCoupons(coupons)
+      refreshUserCoupons()
+      ElMessage.success(`优惠券"${coupon.name}"使用成功！`)
+    }
+  }).catch(() => {
+  })
 }
 
 const handleLogout = async () => {
@@ -410,6 +393,8 @@ onMounted(() => {
   if (savedUserInfo) {
     userInfo.value = JSON.parse(savedUserInfo)
   }
+  
+  refreshUserCoupons()
 })
 </script>
 

@@ -195,12 +195,16 @@ import couponApi from '../api/coupon'
 
 const router = useRouter()
 
+const COUPON_STORAGE_KEY = 'dianshang_coupons'
+const USER_CLAIM_RECORDS_KEY = 'dianshang_user_claim_records'
+const USER_COUPONS_KEY = 'dianshang_user_coupons'
+
 const userInfo = ref(null)
 const loading = ref(false)
 const cartCount = ref(3)
 const activeTab = ref('all')
 
-const mockCoupons = ref([
+const defaultCoupons = [
   {
     id: 1,
     name: '新人专享优惠券',
@@ -214,7 +218,6 @@ const mockCoupons = ref([
     startTime: '2024-01-01',
     endTime: '2024-12-31',
     useRules: '仅限新用户使用，不可与其他优惠叠加',
-    claimed: false,
     claiming: false
   },
   {
@@ -230,7 +233,6 @@ const mockCoupons = ref([
     startTime: '2024-06-01',
     endTime: '2024-06-20',
     useRules: '全场通用，可与满减活动叠加',
-    claimed: false,
     claiming: false
   },
   {
@@ -246,7 +248,6 @@ const mockCoupons = ref([
     startTime: '2024-07-01',
     endTime: '2024-07-31',
     useRules: '无门槛使用，每人限领1张',
-    claimed: true,
     claiming: false
   },
   {
@@ -262,7 +263,6 @@ const mockCoupons = ref([
     startTime: '2024-05-01',
     endTime: '2024-05-31',
     useRules: '仅限数码家电品类使用',
-    claimed: false,
     claiming: false
   },
   {
@@ -278,7 +278,6 @@ const mockCoupons = ref([
     startTime: '2024-01-01',
     endTime: '2024-12-31',
     useRules: '会员专享，全场通用',
-    claimed: false,
     claiming: false
   },
   {
@@ -294,10 +293,153 @@ const mockCoupons = ref([
     startTime: '2024-06-01',
     endTime: '2024-06-30',
     useRules: '全场通用，可叠加',
-    claimed: false,
     claiming: false
   }
-])
+]
+
+const couponList = ref([])
+const userClaimRecords = ref({})
+
+const getCurrentUserId = () => {
+  const savedUserInfo = localStorage.getItem('userInfo')
+  if (savedUserInfo) {
+    const user = JSON.parse(savedUserInfo)
+    return user.userId || user.id || 'default_user'
+  }
+  return 'default_user'
+}
+
+const loadCouponsFromStorage = () => {
+  try {
+    const savedCoupons = localStorage.getItem(COUPON_STORAGE_KEY)
+    if (savedCoupons) {
+      const parsed = JSON.parse(savedCoupons)
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        couponList.value = parsed
+        return true
+      }
+    }
+  } catch (e) {
+    console.error('Failed to load coupons from storage:', e)
+  }
+  return false
+}
+
+const saveCouponsToStorage = () => {
+  try {
+    localStorage.setItem(COUPON_STORAGE_KEY, JSON.stringify(couponList.value))
+  } catch (e) {
+    console.error('Failed to save coupons to storage:', e)
+  }
+}
+
+const loadClaimRecordsFromStorage = () => {
+  try {
+    const savedRecords = localStorage.getItem(USER_CLAIM_RECORDS_KEY)
+    if (savedRecords) {
+      userClaimRecords.value = JSON.parse(savedRecords)
+    }
+  } catch (e) {
+    console.error('Failed to load claim records from storage:', e)
+  }
+}
+
+const saveClaimRecordsToStorage = () => {
+  try {
+    localStorage.setItem(USER_CLAIM_RECORDS_KEY, JSON.stringify(userClaimRecords.value))
+  } catch (e) {
+    console.error('Failed to save claim records to storage:', e)
+  }
+}
+
+const loadUserCoupons = () => {
+  try {
+    const saved = localStorage.getItem(USER_COUPONS_KEY)
+    if (saved) {
+      return JSON.parse(saved)
+    }
+  } catch (e) {
+    console.error('Failed to load user coupons from storage:', e)
+  }
+  return {}
+}
+
+const saveUserCoupons = (userCoupons) => {
+  try {
+    localStorage.setItem(USER_COUPONS_KEY, JSON.stringify(userCoupons))
+  } catch (e) {
+    console.error('Failed to save user coupons to storage:', e)
+  }
+}
+
+const createUserCoupon = (coupon) => {
+  const userId = getCurrentUserId()
+  const userCoupons = loadUserCoupons()
+  
+  if (!userCoupons[userId]) {
+    userCoupons[userId] = []
+  }
+  
+  const now = new Date()
+  const userCoupon = {
+    id: `${userId}_${coupon.id}_${now.getTime()}`,
+    couponId: coupon.id,
+    name: coupon.name,
+    type: coupon.type,
+    discountAmount: coupon.discountAmount,
+    minAmount: coupon.minAmount,
+    startTime: coupon.startTime,
+    endTime: coupon.endTime,
+    useRules: coupon.useRules,
+    claimTime: now.toISOString(),
+    status: 'unused',
+    useTime: null,
+    orderId: null
+  }
+  
+  userCoupons[userId].push(userCoupon)
+  saveUserCoupons(userCoupons)
+  
+  return userCoupon
+}
+
+const initializeCoupons = () => {
+  const loaded = loadCouponsFromStorage()
+  if (!loaded) {
+    couponList.value = JSON.parse(JSON.stringify(defaultCoupons))
+    saveCouponsToStorage()
+  }
+}
+
+const getUserClaimCount = (couponId) => {
+  const userId = getCurrentUserId()
+  const userRecords = userClaimRecords.value[userId] || {}
+  return userRecords[couponId] || 0
+}
+
+const isCouponClaimedByUser = (couponId, perUserLimit) => {
+  const claimedCount = getUserClaimCount(couponId)
+  return claimedCount >= perUserLimit
+}
+
+const addClaimRecord = (couponId) => {
+  const userId = getCurrentUserId()
+  if (!userClaimRecords.value[userId]) {
+    userClaimRecords.value[userId] = {}
+  }
+  if (!userClaimRecords.value[userId][couponId]) {
+    userClaimRecords.value[userId][couponId] = 0
+  }
+  userClaimRecords.value[userId][couponId]++
+  saveClaimRecordsToStorage()
+}
+
+const mockCoupons = computed(() => {
+  return couponList.value.map(coupon => ({
+    ...coupon,
+    claimed: isCouponClaimedByUser(coupon.id, coupon.perUserLimit)
+  }))
+})
 
 const filteredCoupons = computed(() => {
   if (activeTab.value === 'all') {
@@ -328,14 +470,46 @@ const getProgressColor = (coupon) => {
 }
 
 const handleClaimCoupon = (coupon) => {
-  if (coupon.remainingCount === 0 || coupon.claimed) return
+  if (coupon.remainingCount === 0) {
+    ElMessage.warning('该优惠券已被抢完！')
+    return
+  }
   
-  coupon.claiming = true
+  if (coupon.claimed) {
+    const claimCount = getUserClaimCount(coupon.id)
+    if (claimCount >= coupon.perUserLimit) {
+      if (coupon.perUserLimit === 1) {
+        ElMessage.warning('您已经领取过该优惠券了！')
+      } else {
+        ElMessage.warning(`您已达到领取上限（每人限领${coupon.perUserLimit}张）！`)
+      }
+      return
+    }
+  }
+  
+  const couponData = couponList.value.find(c => c.id === coupon.id)
+  if (!couponData) {
+    ElMessage.error('优惠券不存在！')
+    return
+  }
+  
+  couponData.claiming = true
   
   setTimeout(() => {
-    coupon.claimed = true
-    coupon.claiming = false
-    ElMessage.success(`恭喜您成功领取"${coupon.name}"！`)
+    couponData.claimedCount++
+    couponData.remainingCount--
+    
+    addClaimRecord(coupon.id)
+    saveCouponsToStorage()
+    createUserCoupon(couponData)
+    
+    couponData.claiming = false
+    
+    const remainingCount = couponData.remainingCount
+    ElMessage.success({
+      message: `恭喜您成功领取"${couponData.name}"！${remainingCount > 0 ? `还剩 ${remainingCount} 张` : '该优惠券已抢完'}，可在「我的优惠券」中查看`,
+      duration: 4000
+    })
   }, 800)
 }
 
@@ -381,6 +555,9 @@ onMounted(() => {
   if (savedUserInfo) {
     userInfo.value = JSON.parse(savedUserInfo)
   }
+  
+  loadClaimRecordsFromStorage()
+  initializeCoupons()
 })
 </script>
 
