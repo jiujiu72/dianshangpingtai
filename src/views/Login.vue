@@ -73,6 +73,7 @@
 import { ref, reactive, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
+import { ShoppingCart } from '@element-plus/icons-vue'
 import { userApi } from '../api/user'
 
 const router = useRouter()
@@ -137,6 +138,14 @@ const handleLogin = async () => {
           username: loginForm.username,
           userId: 1
         }))
+
+        if (loginForm.rememberMe) {
+          localStorage.setItem('savedUsername', loginForm.username)
+          localStorage.setItem('savedPassword', loginForm.password)
+        } else {
+          localStorage.removeItem('savedUsername')
+          localStorage.removeItem('savedPassword')
+        }
 
         const redirect = route.query.redirect || '/'
         router.push(redirect)
