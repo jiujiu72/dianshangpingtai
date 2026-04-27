@@ -7,6 +7,10 @@ import Cart from '../views/Cart.vue'
 import Profile from '../views/Profile.vue'
 import Activity from '../views/Activity.vue'
 import MyCoupons from '../views/MyCoupons.vue'
+import Category from '../views/Category.vue'
+import Search from '../views/Search.vue'
+import ProductDetail from '../views/ProductDetail.vue'
+import Reviews from '../views/Reviews.vue'
 import AdminLayout from '../views/admin/AdminLayout.vue'
 import UserManagement from '../views/admin/UserManagement.vue'
 import CarouselManagement from '../views/admin/CarouselManagement.vue'
@@ -55,6 +59,30 @@ const routes = [
     name: 'MyCoupons',
     component: MyCoupons,
     meta: { title: '我的优惠券 - 电商平台', requiresAuth: true }
+  },
+  {
+    path: '/category',
+    name: 'Category',
+    component: Category,
+    meta: { title: '商品分类 - 电商平台', requiresAuth: true }
+  },
+  {
+    path: '/search',
+    name: 'Search',
+    component: Search,
+    meta: { title: '搜索 - 电商平台', requiresAuth: true }
+  },
+  {
+    path: '/product/:id',
+    name: 'ProductDetail',
+    component: ProductDetail,
+    meta: { title: '商品详情 - 电商平台', requiresAuth: true }
+  },
+  {
+    path: '/reviews',
+    name: 'Reviews',
+    component: Reviews,
+    meta: { title: '用户评价 - 电商平台', requiresAuth: true }
   },
   {
     path: '/admin',
