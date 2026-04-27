@@ -2,9 +2,12 @@
   <div class="page-container">
     <div class="form-card">
       <div class="form-card-header">
-        <h1>
-          <el-icon :size="28" color="#409eff">
-            <UserPlus />
+        <h1 class="register-header">
+          <el-icon :size="28" color="#409eff" class="icon-user">
+            <User />
+          </el-icon>
+          <el-icon :size="16" color="#409eff" class="icon-plus">
+            <Plus />
           </el-icon>
           账号注册
         </h1>
@@ -125,6 +128,7 @@
 import { ref, reactive, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
+import { User, Plus } from '@element-plus/icons-vue'
 import { userApi } from '../api/user'
 
 const router = useRouter()
@@ -336,3 +340,25 @@ const handleRegister = async () => {
   })
 }
 </script>
+
+<style scoped>
+.register-header {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-user {
+  position: relative;
+}
+
+.icon-plus {
+  position: absolute;
+  right: -8px;
+  bottom: 2px;
+  background: white;
+  border-radius: 50%;
+  padding: 2px;
+}
+</style>
