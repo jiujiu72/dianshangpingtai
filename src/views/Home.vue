@@ -95,7 +95,9 @@
           <div class="category-list">
             <div class="category-item" v-for="category in categories" :key="category.id">
               <div class="category-icon">
-                <el-icon :size="32">{{ category.icon }}</el-icon>
+                <el-icon :size="32">
+                  <component :is="category.icon" />
+                </el-icon>
               </div>
               <span class="category-name">{{ category.name }}</span>
             </div>
@@ -189,7 +191,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, reactive, h } from 'vue'
+import { ref, onMounted, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import {
@@ -229,14 +231,14 @@ const carouselItems = [
 ]
 
 const categories = [
-  { id: 1, name: '数码家电', icon: h(ShoppingCart) },
-  { id: 2, name: '服饰鞋包', icon: h(ShoppingCart) },
-  { id: 3, name: '食品生鲜', icon: h(ShoppingCart) },
-  { id: 4, name: '家居家装', icon: h(House) },
-  { id: 5, name: '美妆个护', icon: h(User) },
-  { id: 6, name: '运动户外', icon: h(ShoppingCart) },
-  { id: 7, name: '图书文具', icon: h(ShoppingCart) },
-  { id: 8, name: '更多分类', icon: h(ShoppingCart) }
+  { id: 1, name: '数码家电', icon: ShoppingCart },
+  { id: 2, name: '服饰鞋包', icon: ShoppingCart },
+  { id: 3, name: '食品生鲜', icon: ShoppingCart },
+  { id: 4, name: '家居家装', icon: House },
+  { id: 5, name: '美妆个护', icon: User },
+  { id: 6, name: '运动户外', icon: ShoppingCart },
+  { id: 7, name: '图书文具', icon: ShoppingCart },
+  { id: 8, name: '更多分类', icon: ShoppingCart }
 ]
 
 const products = ref([
