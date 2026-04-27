@@ -8,7 +8,27 @@
           </el-icon>
           电商平台
         </h1>
+        <el-tag 
+          :type="loginType === 'user' ? 'primary' : 'danger'" 
+          size="large"
+          class="login-type-tag"
+        >
+          {{ loginType === 'user' ? '用户端登录' : '管理员端登录' }}
+        </el-tag>
         <p>欢迎回来，请登录您的账号</p>
+      </div>
+
+      <div class="login-type-switcher">
+        <el-radio-group v-model="loginType" size="large">
+          <el-radio-button value="user">
+            <el-icon><User /></el-icon>
+            用户登录
+          </el-radio-button>
+          <el-radio-button value="admin">
+            <el-icon><Setting /></el-icon>
+            管理员登录
+          </el-radio-button>
+        </el-radio-group>
       </div>
 
       <el-form
@@ -70,16 +90,18 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted, computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { ShoppingCart } from '@element-plus/icons-vue'
+import { ShoppingCart, User, Setting } from '@element-plus/icons-vue'
 import { userApi } from '../api/user'
 
 const router = useRouter()
 const route = useRoute()
 const loginFormRef = ref(null)
 const loading = ref(false)
+
+const loginType = ref('user')
 
 const loginForm = reactive({
   username: '',
@@ -125,29 +147,36 @@ const handleLogin = async () => {
       try {
         const data = {
           username: loginForm.username,
-          password: loginForm.password
+          password: loginForm.password,
+          loginType: loginType.value
         }
 
         console.log('登录API预留接口', data)
 
-        ElMessage.success('登录成功')
+        ElMessage.success(`登录成功 - ${loginType.value === 'user' ? '用户端' : '管理员端'}`)
         
         const mockToken = 'mock_token_' + Date.now()
         localStorage.setItem('token', mockToken)
         localStorage.setItem('userInfo', JSON.stringify({
           username: loginForm.username,
-          userId: 1
+          userId: 1,
+          role: loginType.value
         }))
 
         if (loginForm.rememberMe) {
           localStorage.setItem('savedUsername', loginForm.username)
           localStorage.setItem('savedPassword', loginForm.password)
+          localStorage.setItem('savedLoginType', loginType.value)
         } else {
           localStorage.removeItem('savedUsername')
           localStorage.removeItem('savedPassword')
+          localStorage.removeItem('savedLoginType')
         }
 
-        const redirect = route.query.redirect || '/'
+        let redirect = route.query.redirect || '/'
+        if (loginType.value === 'admin' && redirect === '/') {
+          redirect = '/admin'
+        }
         router.push(redirect)
       } catch (error) {
         console.error('登录失败:', error)
