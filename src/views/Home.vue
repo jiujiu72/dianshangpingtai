@@ -142,11 +142,11 @@
         <section class="products-section">
           <div class="section-header">
             <h2 class="section-title">热门商品</h2>
-            <router-link to="/" class="more-link">查看更多 ></router-link>
+            <router-link to="/category" class="more-link">查看更多 ></router-link>
           </div>
 
           <div class="products-grid">
-            <div class="product-card" v-for="product in products" :key="product.id">
+            <div class="product-card" v-for="product in products" :key="product.id" @click="goToDetail(product)">
               <div class="product-image-wrapper">
                 <img
                   :src="product.image"
@@ -186,7 +186,7 @@
           </div>
 
           <div class="products-grid">
-            <div class="product-card" v-for="product in newProducts" :key="product.id">
+            <div class="product-card" v-for="product in newProducts" :key="product.id" @click="goToDetail(product)">
               <div class="product-image-wrapper">
                 <img
                   :src="product.image"
@@ -387,7 +387,7 @@ const newProducts = ref([
 
 const handleSearch = () => {
   if (searchKeyword.value.trim()) {
-    ElMessage.info(`搜索: ${searchKeyword.value}`)
+    router.push(`/search?q=${encodeURIComponent(searchKeyword.value)}`)
   } else {
     ElMessage.warning('请输入搜索关键词')
   }
@@ -425,8 +425,12 @@ const handleCategoryClick = (category) => {
   if (category.route) {
     router.push(category.route)
   } else {
-    ElMessage.info(`点击了分类: ${category.name}`)
+    router.push('/category')
   }
+}
+
+const goToDetail = (product) => {
+  router.push(`/product/${product.id}`)
 }
 
 const handleLogout = async () => {
