@@ -33,7 +33,7 @@
                   <span>个人信息</span>
                 </el-dropdown-item>
                 <el-dropdown-item divided command="logout">
-                  <el-icon><SwitchButton /></el-icon>
+                  <el-icon><Switch /></el-icon>
                   <span>退出登录</span>
                 </el-dropdown-item>
               </el-dropdown-menu>
@@ -69,7 +69,7 @@
               <span>个人信息</span>
             </el-menu-item>
             <el-menu-item index="orders">
-              <el-icon><Document /></el-icon>
+              <el-icon><Goods /></el-icon>
               <span>我的订单</span>
             </el-menu-item>
             <el-menu-item index="address">
@@ -197,7 +197,7 @@
 import { ref, reactive, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { ShoppingCart, User, House, SwitchButton, Document, Location, Lock, Phone, Message } from '@element-plus/icons-vue'
+import { ShoppingCart, User, House, Switch, Goods, Location, Lock, Phone, Message } from '@element-plus/icons-vue'
 
 const router = useRouter()
 

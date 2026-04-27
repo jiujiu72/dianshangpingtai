@@ -195,17 +195,17 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import {
   ShoppingCart,
   User,
-  SwitchButton,
+  Switch,
   Search,
   Plus,
-  Guide,
-  Monitor,
-  Clothes,
-  Food,
+  Reading,
+  Laptop,
+  Goods,
+  Bowl,
   House,
-  Bell,
-  Basketball,
-  Collection
+  ChatDotRound,
+  Trophy,
+  More
 } from '@element-plus/icons-vue'
 
 const router = useRouter()
@@ -236,14 +236,14 @@ const carouselItems = [
 ]
 
 const categories = [
-  { id: 1, name: '数码家电', icon: h(Monitor) },
-  { id: 2, name: '服饰鞋包', icon: h(Clothes) },
-  { id: 3, name: '食品生鲜', icon: h(Food) },
+  { id: 1, name: '数码家电', icon: h(Laptop) },
+  { id: 2, name: '服饰鞋包', icon: h(Goods) },
+  { id: 3, name: '食品生鲜', icon: h(Bowl) },
   { id: 4, name: '家居家装', icon: h(House) },
-  { id: 5, name: '美妆个护', icon: h(Bell) },
-  { id: 6, name: '运动户外', icon: h(Basketball) },
-  { id: 7, name: '图书文具', icon: h(Guide) },
-  { id: 8, name: '更多分类', icon: h(Collection) }
+  { id: 5, name: '美妆个护', icon: h(ChatDotRound) },
+  { id: 6, name: '运动户外', icon: h(Trophy) },
+  { id: 7, name: '图书文具', icon: h(Reading) },
+  { id: 8, name: '更多分类', icon: h(More) }
 ]
 
 const products = ref([
