@@ -220,6 +220,41 @@ a:hover {
   color: var(--primary-color);
 }
 
+.el-image-viewer__wrapper {
+  z-index: 9999 !important;
+}
+
+.el-image-viewer__mask {
+  z-index: 9998 !important;
+}
+
+.el-dialog {
+  z-index: 9997 !important;
+}
+
+.login-type-tag {
+  margin: 12px 0;
+  display: inline-block;
+}
+
+.login-type-switcher {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.login-type-switcher .el-radio-button__inner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 24px;
+  font-size: 14px;
+}
+
+.login-type-switcher .el-icon {
+  font-size: 16px;
+}
+
 @media (max-width: 480px) {
   .form-card {
     max-width: 100%;

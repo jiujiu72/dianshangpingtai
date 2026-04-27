@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { ElMessage } from 'element-plus'
 import Login from '../views/Login.vue'
 import Register from '../views/Register.vue'
 import Home from '../views/Home.vue'
@@ -44,26 +45,26 @@ const routes = [
     path: '/admin',
     name: 'Admin',
     component: AdminLayout,
-    meta: { title: '后台管理 - 电商平台', requiresAuth: true },
+    meta: { title: '后台管理 - 电商平台', requiresAuth: true, requiresAdmin: true },
     redirect: '/admin/user',
     children: [
       {
         path: 'user',
         name: 'UserManagement',
         component: UserManagement,
-        meta: { title: '用户管理 - 电商平台', requiresAuth: true }
+        meta: { title: '用户管理 - 电商平台', requiresAuth: true, requiresAdmin: true }
       },
       {
         path: 'carousel',
         name: 'CarouselManagement',
         component: CarouselManagement,
-        meta: { title: '轮播图管理 - 电商平台', requiresAuth: true }
+        meta: { title: '轮播图管理 - 电商平台', requiresAuth: true, requiresAdmin: true }
       },
       {
         path: 'product',
         name: 'ProductManagement',
         component: ProductManagement,
-        meta: { title: '商品管理 - 电商平台', requiresAuth: true }
+        meta: { title: '商品管理 - 电商平台', requiresAuth: true, requiresAdmin: true }
       }
     ]
   }
@@ -78,12 +79,31 @@ router.beforeEach((to, from, next) => {
   document.title = to.meta.title || '电商平台'
 
   const isLoggedIn = !!localStorage.getItem('token')
+  
+  const getUserRole = () => {
+    try {
+      const userInfo = localStorage.getItem('userInfo')
+      if (userInfo) {
+        const user = JSON.parse(userInfo)
+        return user.role || 'user'
+      }
+    } catch (error) {
+      console.error('解析用户信息失败:', error)
+    }
+    return 'user'
+  }
+  
+  const userRole = getUserRole()
+  const isAdmin = userRole === 'admin'
 
   if (to.meta.requiresAuth && !isLoggedIn) {
     next({
       path: '/login',
       query: { redirect: to.fullPath }
     })
+  } else if (to.meta.requiresAdmin && !isAdmin) {
+    ElMessage.error('您没有权限访问后台管理系统')
+    next('/')
   } else if (to.meta.guestOnly && isLoggedIn) {
     next('/')
   } else {
