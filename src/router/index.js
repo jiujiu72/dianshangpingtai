@@ -5,10 +5,13 @@ import Register from '../views/Register.vue'
 import Home from '../views/Home.vue'
 import Cart from '../views/Cart.vue'
 import Profile from '../views/Profile.vue'
+import Activity from '../views/Activity.vue'
+import MyCoupons from '../views/MyCoupons.vue'
 import AdminLayout from '../views/admin/AdminLayout.vue'
 import UserManagement from '../views/admin/UserManagement.vue'
 import CarouselManagement from '../views/admin/CarouselManagement.vue'
 import ProductManagement from '../views/admin/ProductManagement.vue'
+import CouponManagement from '../views/admin/CouponManagement.vue'
 
 const routes = [
   {
@@ -42,6 +45,18 @@ const routes = [
     meta: { title: '个人中心 - 电商平台', requiresAuth: true }
   },
   {
+    path: '/activity',
+    name: 'Activity',
+    component: Activity,
+    meta: { title: '活动中心 - 电商平台', requiresAuth: true }
+  },
+  {
+    path: '/coupons',
+    name: 'MyCoupons',
+    component: MyCoupons,
+    meta: { title: '我的优惠券 - 电商平台', requiresAuth: true }
+  },
+  {
     path: '/admin',
     name: 'Admin',
     component: AdminLayout,
@@ -65,6 +80,12 @@ const routes = [
         name: 'ProductManagement',
         component: ProductManagement,
         meta: { title: '商品管理 - 电商平台', requiresAuth: true, requiresAdmin: true }
+      },
+      {
+        path: 'coupon',
+        name: 'CouponManagement',
+        component: CouponManagement,
+        meta: { title: '优惠券管理 - 电商平台', requiresAuth: true, requiresAdmin: true }
       }
     ]
   }

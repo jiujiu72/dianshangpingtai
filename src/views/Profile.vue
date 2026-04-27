@@ -68,6 +68,10 @@
               <el-icon><User /></el-icon>
               <span>个人信息</span>
             </el-menu-item>
+            <el-menu-item index="coupons">
+              <el-icon><Ticket /></el-icon>
+              <span>我的优惠券</span>
+            </el-menu-item>
             <el-menu-item index="orders">
               <el-icon><ShoppingCart /></el-icon>
               <span>我的订单</span>
@@ -197,7 +201,7 @@
 import { ref, reactive, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { ShoppingCart, User, House, Switch } from '@element-plus/icons-vue'
+import { ShoppingCart, User, House, Switch, Ticket } from '@element-plus/icons-vue'
 
 const router = useRouter()
 
@@ -243,6 +247,9 @@ const handleCommand = (command) => {
 
 const handleMenuSelect = (index) => {
   activeMenu.value = index
+  if (index === 'coupons') {
+    router.push('/coupons')
+  }
 }
 
 const handleSaveProfile = () => {

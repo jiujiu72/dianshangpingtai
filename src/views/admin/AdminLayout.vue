@@ -30,6 +30,11 @@
           <el-icon><Goods /></el-icon>
           <span>商品管理</span>
         </el-menu-item>
+        
+        <el-menu-item index="/admin/coupon">
+          <el-icon><Ticket /></el-icon>
+          <span>优惠券管理</span>
+        </el-menu-item>
       </el-menu>
       
       <div class="sidebar-footer">
@@ -71,7 +76,8 @@ import {
   User, 
   Picture, 
   Goods, 
-  ArrowLeft 
+  ArrowLeft,
+  Ticket
 } from '@element-plus/icons-vue'
 
 const router = useRouter()
@@ -87,6 +93,7 @@ const currentPageTitle = computed(() => {
   if (path === '/admin/user') return '用户管理'
   if (path === '/admin/carousel') return '轮播图管理'
   if (path === '/admin/product') return '商品管理'
+  if (path === '/admin/coupon') return '优惠券管理'
   return '后台管理'
 })
 
