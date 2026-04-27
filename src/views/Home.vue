@@ -54,6 +54,10 @@
                   <el-icon><User /></el-icon>
                   <span>个人信息</span>
                 </el-dropdown-item>
+                <el-dropdown-item command="admin">
+                  <el-icon><Setting /></el-icon>
+                  <span>后台管理</span>
+                </el-dropdown-item>
                 <el-dropdown-item divided command="logout">
                   <el-icon><SwitchButton /></el-icon>
                   <span>退出登录</span>
@@ -200,7 +204,8 @@ import {
   Switch,
   Search,
   Plus,
-  House
+  House,
+  Setting
 } from '@element-plus/icons-vue'
 
 const router = useRouter()
@@ -362,6 +367,9 @@ const handleCommand = (command) => {
       break
     case 'profile':
       router.push('/profile')
+      break
+    case 'admin':
+      router.push('/admin')
       break
     case 'logout':
       handleLogout()

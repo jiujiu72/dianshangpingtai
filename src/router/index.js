@@ -4,6 +4,10 @@ import Register from '../views/Register.vue'
 import Home from '../views/Home.vue'
 import Cart from '../views/Cart.vue'
 import Profile from '../views/Profile.vue'
+import AdminLayout from '../views/admin/AdminLayout.vue'
+import UserManagement from '../views/admin/UserManagement.vue'
+import CarouselManagement from '../views/admin/CarouselManagement.vue'
+import ProductManagement from '../views/admin/ProductManagement.vue'
 
 const routes = [
   {
@@ -35,6 +39,33 @@ const routes = [
     name: 'Profile',
     component: Profile,
     meta: { title: '个人中心 - 电商平台', requiresAuth: true }
+  },
+  {
+    path: '/admin',
+    name: 'Admin',
+    component: AdminLayout,
+    meta: { title: '后台管理 - 电商平台', requiresAuth: true },
+    redirect: '/admin/user',
+    children: [
+      {
+        path: 'user',
+        name: 'UserManagement',
+        component: UserManagement,
+        meta: { title: '用户管理 - 电商平台', requiresAuth: true }
+      },
+      {
+        path: 'carousel',
+        name: 'CarouselManagement',
+        component: CarouselManagement,
+        meta: { title: '轮播图管理 - 电商平台', requiresAuth: true }
+      },
+      {
+        path: 'product',
+        name: 'ProductManagement',
+        component: ProductManagement,
+        meta: { title: '商品管理 - 电商平台', requiresAuth: true }
+      }
+    ]
   }
 ]
 
