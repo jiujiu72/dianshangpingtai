@@ -183,7 +183,7 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import {
   ShoppingCart,
   User,
-  Switch,
+  SwitchButton,
   Ticket,
   Plus,
   CircleCheck,
@@ -342,7 +342,7 @@ const handleClaimCoupon = (coupon) => {
 const handleCommand = (command) => {
   switch (command) {
     case 'coupons':
-      router.push('/profile?tab=coupons')
+      router.push('/coupons')
       break
     case 'cart':
       router.push('/cart')

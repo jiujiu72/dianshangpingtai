@@ -9,6 +9,19 @@
           <span class="logo-text">电商平台</span>
         </router-link>
 
+        <div class="header-nav">
+          <router-link to="/" class="nav-link">首页</router-link>
+          <router-link to="/activity" class="nav-link activity-link">
+            <el-icon><Ticket /></el-icon>
+            <span>活动中心</span>
+            <el-tag type="danger" size="small" effect="light">NEW</el-tag>
+          </router-link>
+          <router-link to="/coupons" class="nav-link">
+            <el-icon><Ticket /></el-icon>
+            <span>我的优惠券</span>
+          </router-link>
+        </div>
+
         <div class="header-search">
           <el-input
             v-model="searchKeyword"
@@ -45,6 +58,15 @@
             </div>
             <template #dropdown>
               <el-dropdown-menu>
+                <el-dropdown-item command="activity">
+                  <el-icon><Ticket /></el-icon>
+                  <span>活动中心</span>
+                  <el-tag size="small" type="danger">NEW</el-tag>
+                </el-dropdown-item>
+                <el-dropdown-item command="coupons">
+                  <el-icon><Ticket /></el-icon>
+                  <span>我的优惠券</span>
+                </el-dropdown-item>
                 <el-dropdown-item command="cart">
                   <el-icon><ShoppingCart /></el-icon>
                   <span>购物车</span>
@@ -97,13 +119,22 @@
 
         <section class="category-section">
           <div class="category-list">
-            <div class="category-item" v-for="category in categories" :key="category.id">
-              <div class="category-icon">
+            <div 
+              class="category-item" 
+              v-for="category in categories" 
+              :key="category.id"
+              :class="{ 'activity-category': category.isActivity }"
+              @click="handleCategoryClick(category)"
+            >
+              <div class="category-icon" :class="{ 'activity-icon': category.isActivity }">
                 <el-icon :size="32">
                   <component :is="category.icon" />
                 </el-icon>
               </div>
-              <span class="category-name">{{ category.name }}</span>
+              <div class="category-name-wrapper">
+                <span class="category-name">{{ category.name }}</span>
+                <el-tag v-if="category.isActivity" type="danger" size="small" effect="light">NEW</el-tag>
+              </div>
             </div>
           </div>
         </section>
@@ -201,11 +232,12 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import {
   ShoppingCart,
   User,
-  Switch,
+  SwitchButton,
   Search,
   Plus,
   House,
-  Setting
+  Setting,
+  Ticket
 } from '@element-plus/icons-vue'
 
 const router = useRouter()
@@ -236,6 +268,7 @@ const carouselItems = [
 ]
 
 const categories = [
+  { id: 9, name: '优惠活动', icon: Ticket, route: '/activity', isActivity: true },
   { id: 1, name: '数码家电', icon: ShoppingCart },
   { id: 2, name: '服饰鞋包', icon: ShoppingCart },
   { id: 3, name: '食品生鲜', icon: ShoppingCart },
@@ -362,6 +395,12 @@ const handleSearch = () => {
 
 const handleCommand = (command) => {
   switch (command) {
+    case 'activity':
+      router.push('/activity')
+      break
+    case 'coupons':
+      router.push('/coupons')
+      break
     case 'cart':
       router.push('/cart')
       break
@@ -380,6 +419,14 @@ const handleCommand = (command) => {
 const handleAddToCart = (product) => {
   cartCount.value++
   ElMessage.success(`已将 "${product.name}" 加入购物车`)
+}
+
+const handleCategoryClick = (category) => {
+  if (category.route) {
+    router.push(category.route)
+  } else {
+    ElMessage.info(`点击了分类: ${category.name}`)
+  }
 }
 
 const handleLogout = async () => {
@@ -446,6 +493,41 @@ onMounted(() => {
   font-size: 20px;
   font-weight: 600;
   color: var(--text-primary);
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  color: var(--text-regular);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: var(--border-radius-sm);
+  transition: all 0.2s;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: var(--primary-color);
+  background-color: rgba(64, 158, 255, 0.05);
+}
+
+.activity-link {
+  color: var(--danger-color);
+  font-weight: 600;
+}
+
+.activity-link:hover {
+  color: var(--danger-color);
+  background-color: rgba(245, 108, 108, 0.05);
 }
 
 .header-search {
@@ -653,6 +735,25 @@ onMounted(() => {
   font-weight: 500;
 }
 
+.category-name-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.activity-category {
+  background: linear-gradient(135deg, rgba(245, 108, 108, 0.1) 0%, rgba(230, 162, 60, 0.1) 100%);
+  border: 1px dashed var(--danger-color);
+}
+
+.activity-category:hover {
+  background: linear-gradient(135deg, rgba(245, 108, 108, 0.15) 0%, rgba(230, 162, 60, 0.15) 100%);
+}
+
+.activity-icon {
+  color: var(--danger-color);
+}
+
 .products-section,
 .recommend-section {
   margin-bottom: 32px;
@@ -827,6 +928,10 @@ onMounted(() => {
   .header-content {
     padding: 0 16px;
     gap: 16px;
+  }
+
+  .header-nav {
+    display: none;
   }
 
   .header-search {
