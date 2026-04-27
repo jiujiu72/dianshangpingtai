@@ -2,6 +2,8 @@ import { createRouter, createWebHistory } from 'vue-router'
 import Login from '../views/Login.vue'
 import Register from '../views/Register.vue'
 import Home from '../views/Home.vue'
+import Cart from '../views/Cart.vue'
+import Profile from '../views/Profile.vue'
 
 const routes = [
   {
@@ -21,6 +23,18 @@ const routes = [
     name: 'Register',
     component: Register,
     meta: { title: '注册 - 电商平台', guestOnly: true }
+  },
+  {
+    path: '/cart',
+    name: 'Cart',
+    component: Cart,
+    meta: { title: '购物车 - 电商平台', requiresAuth: true }
+  },
+  {
+    path: '/profile',
+    name: 'Profile',
+    component: Profile,
+    meta: { title: '个人中心 - 电商平台', requiresAuth: true }
   }
 ]
 
